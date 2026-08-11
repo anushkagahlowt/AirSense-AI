@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AirSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ============================= -->
+<!-- NAVIGATION -->
+<!-- ============================= -->
+
+<nav>
+
+    <div class="logo">
+        AirSense<span>AI</span>
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/manual">
+            Manual Analysis
+        </a>
+
+        <a href="/city">
+            City Insights
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ============================= -->
+<!-- HERO SECTION -->
+<!-- ============================= -->
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+
+        <p class="tag">
+            AI-POWERED AIR QUALITY ANALYSIS
+        </p>
+
+
+        <h1>
+
+            Breathe Smarter.<br>
+
+            <span>
+                Understand Your Air.
+            </span>
+
+        </h1>
+
+
+        <p class="description">
+
+            AirSense AI predicts Air Quality Index
+            using pollutant levels and provides
+            meaningful insights into potential
+            health impacts.
+
+        </p>
+
+
+        <div class="buttons">
+
+
+            <a href="/manual"
+               class="primary-btn">
+
+                Start AQI Analysis →
+
+            </a>
+
+
+            <a href="/city"
+               class="secondary-btn">
+
+                Explore Cities
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ============================= -->
+    <!-- HERO CARD -->
+    <!-- ============================= -->
+
+    <div class="hero-card">
+
+
+        <div class="card-header">
+
+            <span>
+                AIR QUALITY ANALYSIS
+            </span>
+
+
+            <span class="status">
+                ● AI READY
+            </span>
+
+        </div>
+
+
+
+        <div class="aqi-circle">
+
+
+            <div>
+
+                <small>
+                    AQI
+                </small>
+
+
+                <strong>
+                    ---
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+
+        <p class="card-text">
+
+            Enter pollutant data to generate
+            an AI-powered AQI prediction and
+            health analysis.
+
+        </p>
+
+
+
+        <div class="hero-stats">
+
+
+            <div>
+
+                <strong>
+                    5
+                </strong>
+
+                <span>
+                    Pollutants
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    AI
+                </strong>
+
+                <span>
+                    Prediction
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    24/7
+                </strong>
+
+                <span>
+                    Analysis
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- FEATURES -->
+<!-- ============================= -->
+
+<section class="features"
+         id="about">
+
+
+    <div class="section-heading">
+
+
+        <p class="tag">
+            WHAT AIRENSE DOES
+        </p>
+
+
+        <h2>
+
+            From pollution data<br>
+
+            to meaningful insights.
+
+        </h2>
+
+
+        <p class="section-description">
+
+            AirSense AI combines machine learning,
+            environmental data and health-impact
+            information to turn complex pollution
+            measurements into understandable insights.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="feature-grid">
+
+
+        <!-- AQI -->
+
+        <div class="feature-card">
+
+
+            <div class="icon">
+                ◉
+            </div>
+
+
+            <h3>
+                AQI Prediction
+            </h3>
+
+
+            <p>
+
+                Predict AQI using PM2.5, PM10,
+                NO₂, CO and SO₂ levels with
+                a trained Random Forest
+                machine learning model.
+
+            </p>
+
+
+            <a href="/manual"
+               class="feature-link">
+
+                Try Analysis →
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- CITY -->
+
+        <div class="feature-card">
+
+
+            <div class="icon">
+                ◌
+            </div>
+
+
+            <h3>
+                City Insights
+            </h3>
+
+
+            <p>
+
+                Explore real pollution data
+                from cities in the dataset and
+                analyze their latest available
+                air-quality measurements.
+
+            </p>
+
+
+            <a href="/city"
+               class="feature-link">
+
+                Explore Cities →
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- HEALTH -->
+
+        <div class="feature-card">
+
+
+            <div class="icon">
+                ♡
+            </div>
+
+
+            <h3>
+                Health Impact
+            </h3>
+
+
+            <p>
+
+                Understand potential health
+                impacts, sensitive groups and
+                recommended precautions based
+                on predicted AQI levels.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- HOW IT WORKS -->
+<!-- ============================= -->
+
+<section class="how-it-works">
+
+
+    <div class="section-heading">
+
+
+        <p class="tag">
+            HOW IT WORKS
+        </p>
+
+
+        <h2>
+            Three steps.<br>
+            One clearer picture.
+        </h2>
+
+
+    </div>
+
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+
+            <div class="step-number">
+                01
+            </div>
+
+
+            <h3>
+                Enter Data
+            </h3>
+
+
+            <p>
+
+                Provide pollutant measurements
+                such as PM2.5, PM10, NO₂,
+                CO and SO₂.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="step">
+
+
+            <div class="step-number">
+                02
+            </div>
+
+
+            <h3>
+                AI Prediction
+            </h3>
+
+
+            <p>
+
+                The trained Random Forest model
+                analyzes the pollutant values and
+                predicts the AQI.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="step">
+
+
+            <div class="step-number">
+                03
+            </div>
+
+
+            <h3>
+                Understand
+            </h3>
+
+
+            <p>
+
+                Get an AQI category, health
+                information, sensitive groups
+                and recommended precautions.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- CTA -->
+<!-- ============================= -->
+
+<section class="final-cta">
+
+
+    <p class="tag">
+        READY TO ANALYZE?
+    </p>
+
+
+    <h2>
+        Know your air.<br>
+        Make informed decisions.
+    </h2>
+
+
+    <p>
+
+        Use AirSense AI to turn pollution
+        measurements into actionable insights.
+
+    </p>
+
+
+    <a href="/manual"
+       class="primary-btn">
+
+        Start AQI Analysis →
+
+    </a>
+
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- FOOTER -->
+<!-- ============================= -->
+
+<footer>
+
+
+    <div class="logo">
+        AirSense<span>AI</span>
+    </div>
+
+
+    <p>
+        AI-powered AQI Prediction &
+        Health Impact Analysis
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>

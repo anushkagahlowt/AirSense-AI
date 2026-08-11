@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manual AQI Analysis | AirSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <div class="logo">
+        AirSense<span>AI</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/manual">Manual Analysis</a>
+        <a href="/city">City Insights</a>
+    </div>
+
+</nav>
+
+
+
+<section class="analysis-page">
+
+
+    <div class="analysis-heading">
+
+        <p class="tag">
+            MANUAL ANALYSIS
+        </p>
+
+        <h1>
+            Analyze your <span>air quality.</span>
+        </h1>
+
+        <p>
+            Enter pollutant concentrations and let
+            AirSense AI predict the Air Quality Index.
+        </p>
+
+    </div>
+
+
+
+    <div class="analysis-container">
+
+
+        <!-- INPUT -->
+
+        <div class="analysis-card">
+
+            <h2>Pollutant Data</h2>
+
+            <p class="card-description">
+                Enter the measured pollutant values.
+            </p>
+
+
+            <form method="POST">
+
+
+                <div class="input-grid">
+
+
+                    <div class="input-group">
+
+                        <label>PM2.5</label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            name="pm25"
+                            placeholder="e.g. 80"
+                            required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>PM10</label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            name="pm10"
+                            placeholder="e.g. 120"
+                            required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>NO₂</label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            name="no2"
+                            placeholder="e.g. 30"
+                            required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>CO</label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            name="co"
+                            placeholder="e.g. 1"
+                            required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>SO₂</label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            name="so2"
+                            placeholder="e.g. 15"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="predict-btn">
+
+                    Predict AQI →
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- RESULT -->
+
+        <div class="result-card">
+
+
+            {% if prediction is not none %}
+
+
+                <p class="result-label">
+                    AI PREDICTION
+                </p>
+
+
+                <div class="result-aqi">
+                    {{ prediction }}
+                </div>
+
+
+                <p class="result-title">
+                    Predicted Air Quality Index
+                </p>
+
+
+                <div class="aqi-status sensitive">
+
+                    {{ health_info.category }}
+
+                </div>
+
+
+
+                <!-- HEALTH IMPACT -->
+
+                <div class="health-section">
+
+                    <h3>
+                        🫁 Health Impact
+                    </h3>
+
+                    <p>
+                        {{ health_info.health_impact }}
+                    </p>
+
+                </div>
+
+
+
+                <!-- SENSITIVE GROUPS -->
+
+                <div class="health-section">
+
+                    <h3>
+                        👥 Sensitive Groups
+                    </h3>
+
+                    <p>
+                        {{ health_info.sensitive_groups }}
+                    </p>
+
+                </div>
+
+
+
+                <!-- PRECAUTION -->
+
+                <div class="health-section">
+
+                    <h3>
+                        ⚠️ Recommended Precaution
+                    </h3>
+
+                    <p>
+                        {{ health_info.precaution }}
+                    </p>
+
+                </div>
+
+
+            {% else %}
+
+
+                <div class="empty-result">
+
+                    <div class="empty-icon">
+                        ◌
+                    </div>
+
+                    <h2>
+                        Your AQI result
+                    </h2>
+
+                    <p>
+                        Enter pollutant values to generate
+                        an AI-powered prediction and
+                        health analysis.
+                    </p>
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<footer>
+
+    <div class="logo">
+        AirSense<span>AI</span>
+    </div>
+
+    <p>
+        AI-powered AQI Prediction & Health Impact Analysis
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+AQI_Min,AQI_Max,Category,Health_Impact,Sensitive_Groups,Precaution
+0,50,Good,"Air quality is considered satisfactory with little or no health risk.","None","Normal outdoor activities are generally suitable."
+51,100,Satisfactory,"Air quality is acceptable, although some unusually sensitive individuals may experience minor discomfort.","Children, elderly people and sensitive individuals","Sensitive individuals should monitor symptoms during prolonged outdoor activity."
+101,200,Moderate,"Prolonged exposure may cause respiratory discomfort and aggravate existing respiratory conditions.","Children, elderly people and people with respiratory conditions","Reduce prolonged outdoor exposure and consider using a mask in heavily polluted areas."
+201,300,Poor,"Increased likelihood of respiratory irritation and other pollution-related health effects.","Children, elderly people and people with respiratory or cardiovascular conditions","Avoid prolonged outdoor activity and reduce exposure to polluted air."
+301,400,Very Poor,"Prolonged exposure may cause significant respiratory effects and aggravate existing health conditions.","Everyone, especially sensitive groups","Avoid prolonged outdoor exposure and keep indoor air as clean as possible."
+401,500,Severe,"Health alert conditions with increased risk of serious effects from air pollution.","Everyone","Avoid outdoor exposure as much as possible and follow local public-health advisories."

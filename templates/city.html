@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>City Insights | AirSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ============================= -->
+<!-- NAVIGATION -->
+<!-- ============================= -->
+
+<nav>
+
+    <div class="logo">
+        AirSense<span>AI</span>
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/manual">
+            Manual Analysis
+        </a>
+
+        <a href="/city">
+            City Insights
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ============================= -->
+<!-- CITY INSIGHTS -->
+<!-- ============================= -->
+
+<section class="analysis-page">
+
+
+    <div class="analysis-heading">
+
+        <p class="tag">
+            CITY INSIGHTS
+        </p>
+
+
+        <h1>
+
+            Explore air quality by
+            <span>city.</span>
+
+        </h1>
+
+
+        <p>
+
+            Select a city from the available dataset
+            and analyze its air quality using
+            AirSense AI.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="analysis-container">
+
+
+        <!-- ============================= -->
+        <!-- CITY SELECTION -->
+        <!-- ============================= -->
+
+        <div class="analysis-card">
+
+
+            <h2>
+                Select a City
+            </h2>
+
+
+            <p class="card-description">
+
+                Choose a city to analyze its
+                available pollutant measurements.
+
+            </p>
+
+
+
+            <form method="POST">
+
+
+                <div class="input-group">
+
+
+                    <label>
+                        City
+                    </label>
+
+
+                    <select
+                        name="city"
+                        required>
+
+
+                        <option value="">
+
+                            Select a city
+
+                        </option>
+
+
+                        {% for city in cities %}
+
+
+                        <option
+                            value="{{ city }}"
+
+                            {% if selected_city == city %}
+                                selected
+                            {% endif %}>
+
+                            {{ city }}
+
+                        </option>
+
+
+                        {% endfor %}
+
+
+                    </select>
+
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="predict-btn">
+
+                    Analyze City →
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+
+
+        <!-- ============================= -->
+        <!-- CITY RESULT -->
+        <!-- ============================= -->
+
+        <div class="result-card">
+
+
+            {% if city_result %}
+
+
+                <!-- AQI -->
+
+                <p class="result-label">
+
+                    CITY ANALYSIS
+
+                </p>
+
+
+
+                <h2>
+
+                    {{ selected_city }}
+
+                </h2>
+
+
+
+                <div class="result-aqi">
+
+                    {{ city_result.aqi }}
+
+                </div>
+
+
+
+                <p class="result-title">
+
+                    Predicted AQI
+
+                </p>
+
+
+
+                <!-- AQI CATEGORY -->
+
+                <div class="aqi-status sensitive">
+
+                    {{ city_result.category }}
+
+                </div>
+
+
+
+                <!-- ============================= -->
+                <!-- HEALTH IMPACT -->
+                <!-- ============================= -->
+
+                <div class="health-section">
+
+
+                    <h3>
+
+                        🫁 Health Impact
+
+                    </h3>
+
+
+                    <p>
+
+                        {{ city_result.health_impact }}
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- ============================= -->
+                <!-- SENSITIVE GROUPS -->
+                <!-- ============================= -->
+
+                <div class="health-section">
+
+
+                    <h3>
+
+                        👥 Sensitive Groups
+
+                    </h3>
+
+
+                    <p>
+
+                        {{ city_result.sensitive_groups }}
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- ============================= -->
+                <!-- PRECAUTION -->
+                <!-- ============================= -->
+
+                <div class="health-section">
+
+
+                    <h3>
+
+                        ⚠️ Recommended Precaution
+
+                    </h3>
+
+
+                    <p>
+
+                        {{ city_result.precaution }}
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- ============================= -->
+                <!-- POLLUTANT VALUES -->
+                <!-- ============================= -->
+
+                <div class="city-pollutants">
+
+
+                    <div>
+
+                        <strong>
+                            PM2.5
+                        </strong>
+
+                        <span>
+                            {{ city_result.pm25 }}
+                        </span>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <strong>
+                            PM10
+                        </strong>
+
+                        <span>
+                            {{ city_result.pm10 }}
+                        </span>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <strong>
+                            NO₂
+                        </strong>
+
+                        <span>
+                            {{ city_result.no2 }}
+                        </span>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <strong>
+                            CO
+                        </strong>
+
+                        <span>
+                            {{ city_result.co }}
+                        </span>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <strong>
+                            SO₂
+                        </strong>
+
+                        <span>
+                            {{ city_result.so2 }}
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ============================= -->
+                <!-- POLLUTANT CHART -->
+                <!-- ============================= -->
+
+                <div class="chart-section">
+
+
+                    <h3>
+
+                        Pollutant Distribution
+
+                    </h3>
+
+
+                    <canvas
+                        id="pollutantChart">
+                    </canvas>
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- ============================= -->
+                <!-- EMPTY STATE -->
+                <!-- ============================= -->
+
+                <div class="empty-result">
+
+
+                    <div class="empty-icon">
+
+                        ◌
+
+                    </div>
+
+
+                    <h2>
+
+                        City insights
+
+                    </h2>
+
+
+                    <p>
+
+                        Select a city to view its
+                        pollution and AQI analysis.
+
+                    </p>
+
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- FOOTER -->
+<!-- ============================= -->
+
+<footer>
+
+
+    <div class="logo">
+
+        AirSense<span>AI</span>
+
+    </div>
+
+
+    <p>
+
+        AI-powered AQI Prediction &
+        Health Impact Analysis
+
+    </p>
+
+
+</footer>
+
+
+
+<!-- ============================= -->
+<!-- CHART.JS -->
+<!-- ============================= -->
+
+{% if city_result %}
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/chart.js">
+</script>
+
+
+<script>
+
+
+    const pollutantData = {
+
+        labels: [
+
+            "PM2.5",
+            "PM10",
+            "NO₂",
+            "CO",
+            "SO₂"
+
+        ],
+
+
+        datasets: [{
+
+            label: "Pollutant Level",
+
+            data: [
+
+                {{ city_result.pm25 }},
+                {{ city_result.pm10 }},
+                {{ city_result.no2 }},
+                {{ city_result.co }},
+                {{ city_result.so2 }}
+
+            ],
+
+            borderWidth: 1
+
+        }]
+
+    };
+
+
+
+    new Chart(
+
+        document.getElementById(
+            "pollutantChart"
+        ),
+
+        {
+
+            type: "bar",
+
+            data: pollutantData,
+
+
+            options: {
+
+                responsive: true,
+
+
+                plugins: {
+
+                    legend: {
+
+                        display: false
+
+                    }
+
+                },
+
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+
+</script>
+
+
+{% endif %}
+
+
+</body>
+
+</html>
